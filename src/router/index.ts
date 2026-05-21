@@ -1,14 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import AdminLayout from '@/components/AdminLayout.vue';
-import AuthLayout from '@/components/AuthLayout.vue';
-import ClientLayout from '@/components/ClientLayout.vue';
 
 const AdminLayoutRoutes = [
     {
         path: '/admin',
         redirect: '/admin/dashboard',
         name: 'admin',
-        component: AdminLayout,
+        component: () => import('@/components/AdminLayout.vue'),
         children: [
             {
                 path: 'dashboard',
@@ -51,7 +48,7 @@ const AuthLayoutRoutes = [
         path: '/auth',
         redirect: '/auth/login',
         name: 'auth',
-        component: AuthLayout,
+        component: () => import('@/components/AuthLayout.vue'),
         children: [
             {
                 path: 'login',
@@ -74,7 +71,7 @@ const AuthLayoutRoutes = [
 const ClientLayoutRoutes = [
     {
         path: '/',
-        component: ClientLayout,
+        component: () => import('@/components/ClientLayout.vue'),
         children: [
             {
                 path: '',
